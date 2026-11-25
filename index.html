@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="RADAR-CP – protótipo de teste para pesquisa. Rastreamento e Apoio à Decisão em Cuidados Paliativos Oncológicos.">
+<title>RADAR-CP v0.1 – protótipo de teste</title>
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+<!-- =====================================================================
+     ÍCONES SVG (definidos uma vez e reutilizados com <use href="#...">)
+     ===================================================================== -->
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <!-- Logo RADAR-CP: radar com cruz de saúde -->
+  <symbol id="logo-radar" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="23" fill="#0b4a57"/>
+    <circle cx="24" cy="24" r="17" fill="none" stroke="#7fd1b9" stroke-width="1.4" opacity=".55"/>
+    <circle cx="24" cy="24" r="10.5" fill="none" stroke="#7fd1b9" stroke-width="1.4" opacity=".55"/>
+    <path d="M24 24 L24 1 A23 23 0 0 1 44.2 13 Z" fill="#7fd1b9" opacity=".35"/>
+    <line x1="24" y1="24" x2="44.2" y2="13" stroke="#b9f2de" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="37" cy="31" r="1.8" fill="#b9f2de"/>
+    <path d="M21 16.5h6v4.5h4.5v6H27v4.5h-6V27h-4.5v-6H21z" fill="#ffffff"/>
+  </symbol>
+  <symbol id="i-painel" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></g></symbol>
+  <symbol id="i-pacientes" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16.5 14.2c3 .2 5 2.3 5 5.8"/></g></symbol>
+  <symbol id="i-radar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12l6.4-6.4"/></g></symbol>
+  <symbol id="i-jornada" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 6h8.5a3 3 0 0 1 0 6h-7a3 3 0 0 0 0 6H17"/></g></symbol>
+  <symbol id="i-livro" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h14v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 0 2 2h14v-4"/><path d="M8.5 7.5h7M8.5 11h7"/></g></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.2"/></g></symbol>
+  <symbol id="i-sair" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 8l-4 4 4 4M6 12h10"/></g></symbol>
+  <symbol id="i-mais" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></g></symbol>
+  <symbol id="i-lixo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></g></symbol>
+  <symbol id="i-imprimir" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></g></symbol>
+  <symbol id="i-salvar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/></g></symbol>
+  <symbol id="i-relatorio" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></g></symbol>
+  <symbol id="i-banco" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></g></symbol>
+  <symbol id="i-voltar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6l-6 6 6 6M4 12h16"/></g></symbol>
+  <symbol id="i-copiar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h2"/></g></symbol>
+  <symbol id="i-cadeado" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></g></symbol>
+</svg>
+
+<!-- Região invisível para leitores de tela anunciarem mudanças de nível -->
+<div id="anuncio" class="sr-only" aria-live="polite"></div>
+
+<!-- =====================================================================
+     TELA DE LOGIN (simulado)
+     ===================================================================== -->
+<div id="telaLogin" class="login" hidden>
+  <div class="login-cartao">
+    <div class="login-marca">
+      <svg class="logo-grande" aria-hidden="true"><use href="#logo-radar"/></svg>
+      <div>
+        <h1>RADAR-CP</h1>
+        <p>Rastreamento e Apoio à Decisão em Cuidados Paliativos Oncológicos</p>
+      </div>
+    </div>
+
+    <p class="aviso aviso-amarelo" role="note">
+      <svg class="ic" aria-hidden="true"><use href="#i-cadeado"/></svg>
+      <span><strong>Login simulado para demonstração;</strong> não há autenticação real nesta versão.</span>
+    </p>
+
+    <form id="formLogin" novalidate>
+      <div class="campo">
+        <label for="loginNome">Nome</label>
+        <input id="loginNome" name="nome" type="text" autocomplete="off" required>
+      </div>
+      <div class="campo">
+        <label for="loginRegistro">Registro profissional (CRM/COREN/outro)</label>
+        <input id="loginRegistro" name="registro" type="text" autocomplete="off" placeholder="Ex.: CRM-SE 0000 (fictício)" required>
+      </div>
+      <div class="campo">
+        <label for="loginPerfil">Perfil</label>
+        <select id="loginPerfil" name="perfil" required></select>
+      </div>
+      <div class="campo">
+        <label for="loginSenha">Senha</label>
+        <input id="loginSenha" name="senha" type="password" autocomplete="off" required>
+        <small class="dica">Qualquer senha é aceita nesta versão. A senha não é guardada.</small>
+      </div>
+      <p id="loginErro" class="erro" role="alert" hidden></p>
+      <button type="submit" class="btn btn-primario btn-bloco btn-grande">Entrar</button>
+    </form>
+
+    <p class="login-demo"><button type="button" class="link" id="btnDemo">Entrar como demonstração</button></p>
+    <p class="login-rodape">RADAR-CP v0.1 – protótipo de teste para pesquisa (PPGITS/UFS). Não utilizar com dados reais de pacientes. Não substitui o julgamento clínico.</p>
+  </div>
+</div>
+
+<!-- =====================================================================
+     APLICATIVO
+     ===================================================================== -->
+<div id="app" class="app" hidden>
+
+  <!-- Menu lateral -->
+  <aside class="menu" aria-label="Menu principal">
+    <div class="menu-marca">
+      <svg aria-hidden="true"><use href="#logo-radar"/></svg>
+      <div><strong>RADAR-CP</strong><small>v0.1 · teste</small></div>
+    </div>
+    <nav>
+      <button type="button" class="menu-item" data-tela="painel"><svg class="ic" aria-hidden="true"><use href="#i-painel"/></svg><span>Painel</span></button>
+      <button type="button" class="menu-item" data-tela="pacientes"><svg class="ic" aria-hidden="true"><use href="#i-pacientes"/></svg><span>Pacientes</span></button>
+      <button type="button" class="menu-item" data-tela="avaliacao"><svg class="ic" aria-hidden="true"><use href="#i-radar"/></svg><span>Avaliação RADAR</span></button>
+      <button type="button" class="menu-item" data-tela="jornada"><svg class="ic" aria-hidden="true"><use href="#i-jornada"/></svg><span>Jornada</span></button>
+      <button type="button" class="menu-item" data-tela="referencias"><svg class="ic" aria-hidden="true"><use href="#i-livro"/></svg><span>Referências</span></button>
+      <button type="button" class="menu-item" data-tela="sobre"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><span>Sobre</span></button>
+    </nav>
+    <p class="menu-rodape">Protótipo de pesquisa<br>Somente dados fictícios</p>
+  </aside>
+
+  <div class="principal">
+    <!-- Cabeçalho -->
+    <header class="topo">
+      <div class="topo-marca">
+        <svg aria-hidden="true"><use href="#logo-radar"/></svg>
+        <div>
+          <strong>RADAR-CP</strong>
+          <small>Rastreamento e Apoio à Decisão em Cuidados Paliativos Oncológicos</small>
+        </div>
+      </div>
+      <div class="topo-usuario">
+        <span class="avatar" id="usuarioIniciais" aria-hidden="true"></span>
+        <div class="usuario-info">
+          <strong id="usuarioNome"></strong>
+          <small id="usuarioDetalhe"></small>
+        </div>
+        <button type="button" class="btn btn-secundario btn-pequeno" id="btnSair">
+          <svg class="ic" aria-hidden="true"><use href="#i-sair"/></svg>Sair
+        </button>
+      </div>
+    </header>
+    <div class="faixa-teste" role="note">AMBIENTE DE TESTE · use somente dados fictícios · não substitui o julgamento clínico</div>
+
+    <main id="conteudo">
+
+      <!-- ============ PAINEL ============ -->
+      <section class="tela" id="tela-painel" hidden aria-labelledby="t-painel">
+        <div class="tela-cabecalho">
+          <div>
+            <h1 id="t-painel" tabindex="-1">Painel</h1>
+            <p class="subtitulo">Visão geral dos pacientes fictícios cadastrados neste navegador.</p>
+          </div>
+          <span class="data-hoje" id="dataHoje"></span>
+        </div>
+        <div id="painelConteudo"></div>
+      </section>
+
+      <!-- ============ PACIENTES ============ -->
+      <section class="tela" id="tela-pacientes" hidden aria-labelledby="t-pacientes">
+        <div class="tela-cabecalho">
+          <div>
+            <h1 id="t-pacientes" tabindex="-1">Pacientes</h1>
+            <p class="subtitulo">Cadastro de pacientes fictícios e acesso às avaliações.</p>
+          </div>
+          <button type="button" class="btn btn-primario" id="btnNovoPaciente">
+            <svg class="ic" aria-hidden="true"><use href="#i-mais"/></svg>Novo paciente
+          </button>
+        </div>
+
+        <p class="aviso aviso-azul" role="note">
+          <svg class="ic" aria-hidden="true"><use href="#i-banco"/></svg>
+          <span><strong>Os dados ficam salvos apenas neste navegador, neste computador (localStorage).</strong>
+          Use somente dados fictícios. Nada é enviado pela internet. Limpar os dados do navegador apaga os registros.</span>
+        </p>
+        <p class="aviso aviso-amarelo" id="avisoLegado" role="note" hidden>
+          <span>Há <strong id="qtdLegado">0</strong> avaliação(ões) registrada(s) com a <strong>lista de itens anterior</strong>. Elas continuam no histórico com a pontuação original.
+          Para atualizar os pacientes de demonstração (itens com fontes e escalas), clique em “Carregar 8 pacientes fictícios de demonstração”.</span>
+        </p>
+        <p class="aviso aviso-vermelho" id="avisoArmazenamento" role="alert" hidden>
+          Este navegador não permitiu salvar dados. Você pode testar, mas tudo será perdido ao fechar a página.
+        </p>
+
+        <!-- Formulário de novo paciente -->
+        <div class="cartao" id="painelNovo" hidden>
+          <h2>Novo paciente (fictício)</h2>
+          <form id="formPaciente" novalidate>
+            <div class="grade-form">
+              <div class="campo">
+                <label for="pCodigo">Código / iniciais (fictícios) *</label>
+                <input id="pCodigo" type="text" maxlength="30" autocomplete="off" placeholder="Ex.: TESTE-01 (A.B.C.)" required>
+              </div>
+              <div class="campo">
+                <label for="pIdade">Idade (anos) *</label>
+                <input id="pIdade" type="number" min="18" max="120" inputmode="numeric" required>
+              </div>
+              <div class="campo">
+                <label for="pSexo">Sexo *</label>
+                <select id="pSexo" required></select>
+              </div>
+              <div class="campo">
+                <label for="pTipo">Tipo de câncer *</label>
+                <select id="pTipo" required></select>
+              </div>
+              <div class="campo">
+                <label for="pEstadiamento">Estadiamento</label>
+                <input id="pEstadiamento" type="text" maxlength="30" autocomplete="off" placeholder="Ex.: IV, IIIB, T3N1M0">
+              </div>
+              <div class="campo">
+                <label for="pDiagnostico">Data do diagnóstico *</label>
+                <input id="pDiagnostico" type="date" required>
+              </div>
+              <div class="campo">
+                <label for="pTratamento">Tratamento atual *</label>
+                <select id="pTratamento" required></select>
+              </div>
+              <div class="campo">
+                <label for="pSetor">Setor *</label>
+                <select id="pSetor" required></select>
+              </div>
+              <div class="campo campo-largo">
+                <label for="pResponsavel">Profissional responsável *</label>
+                <input id="pResponsavel" type="text" maxlength="80" autocomplete="off" required>
+              </div>
+            </div>
+            <p id="pacienteErro" class="erro" role="alert" hidden></p>
+            <div class="barra-acoes">
+              <button type="submit" class="btn btn-verde"><svg class="ic" aria-hidden="true"><use href="#i-salvar"/></svg>Salvar paciente</button>
+              <button type="button" class="btn btn-secundario" id="btnCancelarPaciente">Cancelar</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Lista -->
+        <div class="cartao">
+          <div class="filtros">
+            <div class="campo campo-busca">
+              <label for="filtroBusca">Buscar</label>
+              <input id="filtroBusca" type="search" placeholder="Código, tipo de câncer ou responsável" autocomplete="off">
+            </div>
+            <div class="campo">
+              <label for="filtroNivel">Nível de alerta</label>
+              <select id="filtroNivel"></select>
+            </div>
+            <div class="campo">
+              <label for="filtroSetor">Setor</label>
+              <select id="filtroSetor"></select>
+            </div>
+          </div>
+          <p class="contagem" id="contagemPacientes" aria-live="polite"></p>
+          <div class="tabela-wrap">
+            <table>
+              <caption class="sr-only">Lista de pacientes fictícios</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Código</th>
+                  <th scope="col">Idade / sexo</th>
+                  <th scope="col">Tipo de câncer</th>
+                  <th scope="col">Setor</th>
+                  <th scope="col">Responsável</th>
+                  <th scope="col">Última avaliação</th>
+                  <th scope="col">Pontos</th>
+                  <th scope="col">Nível de alerta</th>
+                  <th scope="col">Reavaliação</th>
+                  <th scope="col"><span class="sr-only">Ações</span></th>
+                </tr>
+              </thead>
+              <tbody id="tabelaPacientes"></tbody>
+            </table>
+          </div>
+          <div class="barra-acoes barra-dados">
+            <button type="button" class="btn btn-secundario" data-acao="carregar-demo">
+              <svg class="ic" aria-hidden="true"><use href="#i-banco"/></svg>Carregar 8 pacientes fictícios de demonstração
+            </button>
+            <button type="button" class="btn btn-perigo" id="btnApagarTudo">
+              <svg class="ic" aria-hidden="true"><use href="#i-lixo"/></svg>Apagar todos os dados de teste
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ AVALIAÇÃO RADAR ============ -->
+      <section class="tela" id="tela-avaliacao" hidden aria-labelledby="t-avaliacao">
+        <div class="tela-cabecalho">
+          <div>
+            <h1 id="t-avaliacao" tabindex="-1">Avaliação RADAR</h1>
+            <p class="subtitulo">Marque os itens observados. O resultado é atualizado na hora.</p>
+          </div>
+          <div class="campo campo-seletor">
+            <label for="avalPaciente">Paciente</label>
+            <select id="avalPaciente"></select>
+          </div>
+        </div>
+        <div id="avaliacaoConteudo"></div>
+      </section>
+
+      <!-- ============ JORNADA ============ -->
+      <section class="tela" id="tela-jornada" hidden aria-labelledby="t-jornada">
+        <div class="tela-cabecalho">
+          <div>
+            <h1 id="t-jornada" tabindex="-1">Jornada do paciente</h1>
+            <p class="subtitulo">Etapas do cuidado, evolução da pontuação e histórico de avaliações.</p>
+          </div>
+          <div class="campo campo-seletor">
+            <label for="jornPaciente">Paciente</label>
+            <select id="jornPaciente"></select>
+          </div>
+        </div>
+        <div id="jornadaConteudo"></div>
+      </section>
+
+      <!-- ============ REFERÊNCIAS E METODOLOGIA ============ -->
+      <section class="tela" id="tela-referencias" hidden aria-labelledby="t-referencias">
+        <div class="tela-cabecalho">
+          <div>
+            <h1 id="t-referencias" tabindex="-1">Referências e metodologia</h1>
+            <p class="subtitulo">Como o RADAR-CP foi construído, explicado de forma simples.</p>
+          </div>
+        </div>
+
+        <div class="cartao texto-longo">
+          <h2>1. Como os domínios foram construídos</h2>
+          <ol class="passos">
+            <li><strong>Revisão de escopo.</strong> Primeiro, foi feito um levantamento da literatura científica sobre instrumentos, critérios e diretrizes usados para identificar pacientes com câncer que têm necessidades de cuidados paliativos.</li>
+            <li><strong>Matriz de 10 domínios.</strong> Os critérios encontrados foram organizados em 10 grandes áreas (domínios D01 a D10), cada uma com definição e itens que podem ser observados na prática.</li>
+            <li><strong>Validação de conteúdo com especialistas.</strong> Na 1ª rodada, <strong>7 especialistas</strong> avaliaram se cada domínio era relevante. Todos os domínios obtiveram <strong>I-IVC = 1,00</strong>, ou seja, 100% dos especialistas os consideraram relevantes. O I-IVC (Índice de Validade de Conteúdo do item) é a proporção de especialistas que concordam com a relevância do item (POLIT; BECK; OWEN, 2007).</li>
+            <li><strong>2ª rodada.</strong> Uma nova rodada, com um painel independente de especialistas, está <strong>em andamento</strong>.</li>
+          </ol>
+          <p class="aviso aviso-azul" role="note"><span id="fraseValidacao"></span></p>
+          <p>Na tela de avaliação, cada item mostra a sua fonte logo abaixo do texto. As escalas clínicas (ECOG, KPS/PPS, ESAS-r e termômetro de distress) contam como 1 item do domínio quando atingem o ponto de corte.</p>
+        </div>
+
+        <div class="cartao texto-longo">
+          <h2>2. Como os pesos foram definidos</h2>
+          <p>Na 1ª rodada, os especialistas também indicaram quais domínios consideravam <strong>prioritários</strong>. O número de votos definiu o peso de cada domínio:</p>
+          <ul>
+            <li><strong>D01 e D02</strong> – 5 votos cada → <strong>peso 3</strong></li>
+            <li><strong>D04 e D05</strong> – 3 votos cada → <strong>peso 2</strong></li>
+            <li><strong>Demais domínios</strong> → <strong>peso 1</strong></li>
+          </ul>
+          <p>A pontuação de um paciente é a soma dos pesos dos domínios presentes (máximo de <span id="refMaximo"></span> pontos).</p>
+          <div class="tabela-wrap"><table id="tabelaPesos"></table></div>
+        </div>
+
+        <div class="cartao texto-longo">
+          <h2>3. Pontos de corte e gatilhos (provisórios)</h2>
+          <p>As faixas de pontuação e os gatilhos abaixo são <strong>provisórios</strong>: ainda serão calibrados com dados de teste e com o painel de especialistas. A ferramenta <strong>sinaliza</strong>; quem decide é a equipe.</p>
+          <div id="resumoRegra"></div>
+          <p class="etiqueta-provisoria" id="refEtiqueta"></p>
+        </div>
+
+        <div class="cartao texto-longo">
+          <h2>4. Referências</h2>
+          <p class="nota">Em ordem alfabética. Cada item da avaliação indica, abaixo do texto, de qual destas referências foi extraído.</p>
+          <ol class="lista-refs" id="listaReferencias"></ol>
+        </div>
+      </section>
+
+      <!-- ============ SOBRE ============ -->
+      <section class="tela" id="tela-sobre" hidden aria-labelledby="t-sobre">
+        <div class="tela-cabecalho">
+          <div>
+            <h1 id="t-sobre" tabindex="-1">Sobre</h1>
+          </div>
+        </div>
+        <div class="cartao sobre">
+          <div class="sobre-marca">
+            <svg class="logo-grande" aria-hidden="true"><use href="#logo-radar"/></svg>
+            <div>
+              <h2>RADAR-CP</h2>
+              <p>Rastreamento e Apoio à Decisão em Cuidados Paliativos Oncológicos</p>
+            </div>
+          </div>
+          <dl class="ficha">
+            <div><dt>Versão</dt><dd>0.1 (teste)</dd></div>
+            <div><dt>Autor</dt><dd>João Rafael Lisboa Rêgo Brito</dd></div>
+            <div><dt>Orientadora</dt><dd>Profa. Dra. Grace Anne Azevedo Dória</dd></div>
+            <div><dt>Programa</dt><dd>Mestrado Profissional – PPGITS/UFS</dd></div>
+            <div><dt>Vínculo</dt><dd>Hospital Universitário da UFS (HU-UFS)</dd></div>
+          </dl>
+          <p class="aviso aviso-amarelo" role="note">
+            <span><strong>Protótipo de teste para pesquisa.</strong> Não utilizar com dados reais de pacientes. Não substitui o julgamento clínico. A ferramenta sinaliza possíveis necessidades de cuidados paliativos; a decisão é sempre da equipe de saúde.</span>
+          </p>
+        </div>
+      </section>
+
+      <!-- ============ RELATÓRIO (para imprimir / PDF) ============ -->
+      <section class="tela" id="tela-relatorio" hidden aria-labelledby="t-relatorio">
+        <div class="tela-cabecalho no-print">
+          <div>
+            <h1 id="t-relatorio" tabindex="-1">Relatório da avaliação</h1>
+            <p class="subtitulo">Para salvar em PDF, clique em “Imprimir” e escolha “Salvar como PDF”.</p>
+          </div>
+          <div class="barra-acoes">
+            <button type="button" class="btn btn-secundario" id="btnVoltarRelatorio"><svg class="ic" aria-hidden="true"><use href="#i-voltar"/></svg>Voltar</button>
+            <button type="button" class="btn btn-primario" id="btnImprimirRelatorio"><svg class="ic" aria-hidden="true"><use href="#i-imprimir"/></svg>Imprimir / salvar em PDF</button>
+          </div>
+        </div>
+        <div id="relatorioConteudo"></div>
+      </section>
+
+    </main>
+
+    <footer class="rodape">
+      RADAR-CP v0.1 – protótipo de teste para pesquisa (PPGITS/UFS). Não utilizar com dados reais de pacientes. Não substitui o julgamento clínico.
+    </footer>
+  </div>
+</div>
+
+<!-- Janela de diálogo (confirmações e informações) -->
+<dialog id="modal" class="modal" aria-labelledby="modalTitulo">
+  <div class="modal-topo">
+    <h2 id="modalTitulo"></h2>
+    <button type="button" class="modal-fechar" id="modalFechar" aria-label="Fechar">×</button>
+  </div>
+  <div class="modal-corpo" id="modalCorpo"></div>
+  <div class="modal-rodape" id="modalRodape"></div>
+</dialog>
+
+<!-- Mensagens rápidas -->
+<div id="toast" class="toasts" aria-live="polite"></div>
+
+<script src="js/dados.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
