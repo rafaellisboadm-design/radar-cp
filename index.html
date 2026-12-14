@@ -4,8 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="RADAR-CP – protótipo de teste para pesquisa. Rastreamento e Apoio à Decisão em Cuidados Paliativos Oncológicos.">
-<title>RADAR-CP v0.1 – protótipo de teste</title>
+<title>RADAR-CP v0.2 – protótipo de teste</title>
 <link rel="stylesheet" href="css/estilo.css">
+  <link rel="stylesheet" href="CSS/estilo.css">
 </head>
 <body>
 
@@ -85,7 +86,7 @@
     </form>
 
     <p class="login-demo"><button type="button" class="link" id="btnDemo">Entrar como demonstração</button></p>
-    <p class="login-rodape">RADAR-CP v0.1 – protótipo de teste para pesquisa (PPGITS/UFS). Não utilizar com dados reais de pacientes. Não substitui o julgamento clínico.</p>
+    <p class="login-rodape">RADAR-CP v0.2 – protótipo de teste para pesquisa (PPGITS/UFS). Não utilizar com dados reais de pacientes. Não substitui o julgamento clínico.</p>
   </div>
 </div>
 
@@ -98,7 +99,7 @@
   <aside class="menu" aria-label="Menu principal">
     <div class="menu-marca">
       <svg aria-hidden="true"><use href="#logo-radar"/></svg>
-      <div><strong>RADAR-CP</strong><small>v0.1 · teste</small></div>
+      <div><strong>RADAR-CP</strong><small>v0.2 · teste</small></div>
     </div>
     <nav>
       <button type="button" class="menu-item" data-tela="painel"><svg class="ic" aria-hidden="true"><use href="#i-painel"/></svg><span>Painel</span></button>
@@ -315,8 +316,8 @@
           <ol class="passos">
             <li><strong>Revisão de escopo.</strong> Primeiro, foi feito um levantamento da literatura científica sobre instrumentos, critérios e diretrizes usados para identificar pacientes com câncer que têm necessidades de cuidados paliativos.</li>
             <li><strong>Matriz de 10 domínios.</strong> Os critérios encontrados foram organizados em 10 grandes áreas (domínios D01 a D10), cada uma com definição e itens que podem ser observados na prática.</li>
-            <li><strong>Validação de conteúdo com especialistas.</strong> Na 1ª rodada, <strong>7 especialistas</strong> avaliaram se cada domínio era relevante. Todos os domínios obtiveram <strong>I-IVC = 1,00</strong>, ou seja, 100% dos especialistas os consideraram relevantes. O I-IVC (Índice de Validade de Conteúdo do item) é a proporção de especialistas que concordam com a relevância do item (POLIT; BECK; OWEN, 2007).</li>
-            <li><strong>2ª rodada.</strong> Uma nova rodada, com um painel independente de especialistas, está <strong>em andamento</strong>.</li>
+            <li><strong>Validação de conteúdo com especialistas (1ª rodada).</strong> Um painel de <strong>7 especialistas</strong> avaliou a pertinência e a clareza de cada domínio. Todos os domínios obtiveram <strong>I-IVC = 1,00</strong> (POLIT; BECK; OWEN, 2007), e sete tiveram o nome ou a definição revistos para ficarem mais claros.</li>
+            <li><strong>2ª rodada.</strong> Um painel independente de <strong>8 especialistas</strong> avaliou a matriz revisada. Dez dos onze itens obtiveram I-IVC = 1,00, e o menor valor foi 0,88 (S-IVC/Média = 0,99). Os dez domínios foram mantidos, com ajustes nas definições.</li>
           </ol>
           <p class="aviso aviso-azul" role="note"><span id="fraseValidacao"></span></p>
           <p>Na tela de avaliação, cada item mostra a sua fonte logo abaixo do texto. As escalas clínicas (ECOG, KPS/PPS, ESAS-r e termômetro de distress) contam como 1 item do domínio quando atingem o ponto de corte.</p>
@@ -324,11 +325,11 @@
 
         <div class="cartao texto-longo">
           <h2>2. Como os pesos foram definidos</h2>
-          <p>Na 1ª rodada, os especialistas também indicaram quais domínios consideravam <strong>prioritários</strong>. O número de votos definiu o peso de cada domínio:</p>
+          <p>Nas duas rodadas, cada especialista indicou os três domínios que considerava <strong>prioritários</strong>. Somando os votos dos 15 especialistas, o peso de cada domínio foi definido pela proporção de especialistas que o escolheram:</p>
           <ul>
-            <li><strong>D01 e D02</strong> – 5 votos cada → <strong>peso 3</strong></li>
-            <li><strong>D04 e D05</strong> – 3 votos cada → <strong>peso 2</strong></li>
-            <li><strong>Demais domínios</strong> → <strong>peso 1</strong></li>
+            <li><strong>D01 e D02</strong> – 11 votos cada (73%) → <strong>peso 3</strong></li>
+            <li><strong>D03</strong> – 8 votos (53%) → <strong>peso 2</strong></li>
+            <li><strong>Demais domínios</strong> – até 4 votos (menos de 40%) → <strong>peso 1</strong></li>
           </ul>
           <p>A pontuação de um paciente é a soma dos pesos dos domínios presentes (máximo de <span id="refMaximo"></span> pontos).</p>
           <div class="tabela-wrap"><table id="tabelaPesos"></table></div>
@@ -364,7 +365,7 @@
             </div>
           </div>
           <dl class="ficha">
-            <div><dt>Versão</dt><dd>0.1 (teste)</dd></div>
+            <div><dt>Versão</dt><dd>0.2 (teste)</dd></div>
             <div><dt>Autor</dt><dd>João Rafael Lisboa Rêgo Brito</dd></div>
             <div><dt>Orientadora</dt><dd>Profa. Dra. Grace Anne Azevedo Dória</dd></div>
             <div><dt>Programa</dt><dd>Mestrado Profissional – PPGITS/UFS</dd></div>
@@ -394,7 +395,7 @@
     </main>
 
     <footer class="rodape">
-      RADAR-CP v0.1 – protótipo de teste para pesquisa (PPGITS/UFS). Não utilizar com dados reais de pacientes. Não substitui o julgamento clínico.
+      RADAR-CP v0.2 – protótipo de teste para pesquisa (PPGITS/UFS). Não utilizar com dados reais de pacientes. Não substitui o julgamento clínico.
     </footer>
   </div>
 </div>
