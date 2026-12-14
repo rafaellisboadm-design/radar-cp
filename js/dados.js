@@ -1,5 +1,5 @@
 /* =====================================================================
-   RADAR-CP v0.1 – dados.js
+   RADAR-CP v0.2 – dados.js
    ---------------------------------------------------------------------
    Este arquivo reúne TUDO o que é conteúdo clínico/metodológico da
    ferramenta: referências, domínios, itens (com suas fontes), escalas
@@ -16,7 +16,7 @@
    ===================================================================== */
 "use strict";
 
-const VERSAO = "0.1";
+const VERSAO = "0.2";
 
 /* Versão da lista de itens. Avaliações salvas com outra versão (antigas)
    continuam no histórico com a pontuação original, mas seus itens não
@@ -159,8 +159,8 @@ function esasIntensos(esas) {
 /* ---------------------------------------------------------------------
    3. DOMÍNIOS E ITENS
    ---------------------------------------------------------------------
-   codigo, nome, nomeCurto, peso, votos (1ª rodada; null = "demais"),
-   definicao  – definição operacional (versão revisada após a 1ª rodada Delphi)
+   codigo, nome, nomeCurto, peso, votos (soma das duas rodadas Delphi, 15 especialistas),
+   definicao  – definição operacional (versão final, após a 2ª rodada Delphi)
    fonteGeral – fonte geral do domínio (quando informada)
    escalas    – escalas do domínio (cada uma conta como 1 item quando
                 atinge o ponto de corte): "ecog", "funcional", "esas", "distress"
@@ -169,8 +169,8 @@ function esasIntensos(esas) {
 const DOMINIOS = [
   {
     codigo: "D01", nome: "Trajetória da doença e prognóstico", nomeCurto: "Trajetória/prognóstico",
-    peso: 3, votos: 5,
-    definicao: "Mudanças na evolução clínica que sinalizam progressão, perda de resposta ou refratariedade ao tratamento e indicadores prognósticos desfavoráveis.",
+    peso: 3, votos: 11,
+    definicao: "Mudanças na evolução clínica que indicam progressão da doença, perda de resposta ou refratariedade ao tratamento e prognóstico desfavorável, como progressão tumoral documentada, necessidade de múltiplas linhas de tratamento, complicações da doença e deterioração clínica progressiva.",
     fonteGeral: null, escalas: [],
     itens: [
       { id: "D01-1", texto: "Progressão tumoral documentada (clínica ou em exame de imagem)", fontes: ["hui", "murray"] },
@@ -185,7 +185,7 @@ const DOMINIOS = [
   },
   {
     codigo: "D02", nome: "Funcionalidade (capacidade funcional)", nomeCurto: "Funcionalidade",
-    peso: 3, votos: 5,
+    peso: 3, votos: 11,
     definicao: "Grau de autonomia para atividades cotidianas e de autocuidado.",
     fonteGeral: { fontes: ["hui"], nota: "escalas ECOG, KPS e PPS" },
     escalas: ["ecog", "funcional"],
@@ -197,8 +197,8 @@ const DOMINIOS = [
   },
   {
     codigo: "D03", nome: "Sintomas físicos persistentes ou não controlados", nomeCurto: "Sintomas físicos",
-    peso: 1, votos: null,
-    definicao: "Sintomas que persistem ou não respondem ao manejo habitual.",
+    peso: 2, votos: 8,
+    definicao: "Sintomas físicos que persistem ou não respondem ao manejo habitual, decorrentes da doença ou do tratamento, incluindo toxicidades e efeitos adversos de medicamentos. A dor deve ser compreendida na perspectiva da dor total, em articulação com o domínio psicológico e emocional (D04).",
     fonteGeral: { fontes: ["teunissen"], nota: "" },
     escalas: ["esas"],
     itens: [
@@ -216,8 +216,8 @@ const DOMINIOS = [
   },
   {
     codigo: "D04", nome: "Necessidades psicológicas e emocionais", nomeCurto: "Psicológico/emocional",
-    peso: 2, votos: 3,
-    definicao: "Sofrimento psicológico (distress) que demanda atenção da equipe.",
+    peso: 1, votos: 3,
+    definicao: "Sofrimento psicológico e emocional (distress), como ansiedade, sintomas depressivos, medo da progressão da doença e desesperança, que demanda atenção da equipe e pode intensificar os sintomas físicos.",
     fonteGeral: null,
     escalas: ["distress"],
     itens: [
@@ -230,13 +230,13 @@ const DOMINIOS = [
   },
   {
     codigo: "D05", nome: "Necessidades sociais, familiares e do cuidador", nomeCurto: "Social/familiar/cuidador",
-    peso: 2, votos: 3,
-    definicao: "Fragilidade da rede de apoio, dificuldades familiares, questões práticas e financeiras e sobrecarga do cuidador que comprometem o cuidado do paciente.",
+    peso: 1, votos: 4,
+    definicao: "Fragilidade da rede de apoio, conflitos familiares, vulnerabilidades socioeconômicas e habitacionais e sobrecarga do cuidador que comprometem o cuidado do paciente.",
     fonteGeral: null, escalas: [],
     itens: [
       { id: "D05-1", texto: "Fragilidade ou ausência da rede de apoio familiar", fontes: ["wang", "clark"] },
       { id: "D05-2", texto: "Sobrecarga física, psicológica, relacional ou econômica do cuidador", fontes: ["girgis"] },
-      { id: "D05-3", texto: "Limitações socioeconômicas que comprometem o cuidado", fontes: ["wang"] },
+      { id: "D05-3", texto: "Vulnerabilidade socioeconômica ou habitacional que compromete o cuidado", fontes: ["wang"] },
       { id: "D05-4", texto: "Toxicidade financeira (custos do tratamento comprometem a renda ou o acesso ao cuidado)", fontes: ["zafar"] },
       { id: "D05-5", texto: "Vulnerabilidade social ou risco sociofamiliar", fontes: ["molin", "viladot"] },
       { id: "D05-6", texto: "Conflitos familiares relacionados ao planejamento do cuidado", fontes: ["wang"] }
@@ -244,8 +244,8 @@ const DOMINIOS = [
   },
   {
     codigo: "D06", nome: "Necessidades espirituais, existenciais e éticas", nomeCurto: "Espiritual/existencial/ético",
-    peso: 1, votos: null,
-    definicao: "Sofrimento relacionado à busca de sentido, às crenças, aos valores, à esperança e às questões existenciais suscitadas pela doença, bem como dilemas éticos relacionados à limitação de suporte terapêutico e conflitos entre paciente, família e equipe quanto às condutas.",
+    peso: 1, votos: 1,
+    definicao: "Reúne dois componentes: (1) necessidades espirituais e existenciais, relacionadas à busca de sentido, às crenças, aos valores, à esperança e às questões suscitadas pela proximidade da morte; e (2) questões éticas e conflitos de valores, como dilemas sobre a limitação de suporte terapêutico, conflitos entre paciente, família e equipe e o respeito à autonomia do paciente.",
     fonteGeral: null, escalas: [],
     itens: [
       { id: "D06-1", texto: "Sofrimento espiritual identificado em rastreamento", fontes: ["puchalski"] },
@@ -259,8 +259,8 @@ const DOMINIOS = [
   },
   {
     codigo: "D07", nome: "Comunicação, objetivos do cuidado e tomada de decisão", nomeCurto: "Comunicação/objetivos",
-    peso: 1, votos: null,
-    definicao: "Necessidade de comunicação sobre diagnóstico e prognóstico, definição dos objetivos do cuidado, planejamento antecipado de cuidados e dificuldades ou conflitos na tomada de decisão compartilhada entre paciente, família e equipe.",
+    peso: 1, votos: 3,
+    definicao: "Necessidade de comunicação sobre diagnóstico e prognóstico, de definição dos objetivos do cuidado e de planejamento antecipado de cuidados, bem como dificuldades ou conflitos na tomada de decisão compartilhada entre paciente, família e equipe.",
     fonteGeral: null, escalas: [],
     itens: [
       { id: "D07-1", texto: "Necessidade de conversa sobre a doença grave e o prognóstico", fontes: ["bernacki"] },
@@ -274,8 +274,8 @@ const DOMINIOS = [
   },
   {
     codigo: "D08", nome: "Desejo ou preferência do paciente/família", nomeCurto: "Desejo paciente/família",
-    peso: 1, votos: null,
-    definicao: "Manifestação expressa do paciente ou de seus familiares do desejo de receber cuidados paliativos, de priorizar o conforto e a qualidade de vida ou de não prosseguir com tratamentos modificadores da doença.",
+    peso: 1, votos: 3,
+    definicao: "Manifestação expressa do paciente ou de seus familiares do desejo de receber cuidados paliativos, de priorizar o conforto e a qualidade de vida ou de não prosseguir com intervenções que não ofereçam benefício clínico, incluindo as preferências registradas em diretivas antecipadas de vontade.",
     fonteGeral: null, escalas: [],
     /* gatilho: true -> o item dispara o Gatilho 1 (vermelho). */
     itens: [
@@ -288,8 +288,8 @@ const DOMINIOS = [
   },
   {
     codigo: "D09", nome: "Comorbidades, fragilidade e risco nutricional", nomeCurto: "Comorbidades/fragilidade",
-    peso: 1, votos: null,
-    definicao: "Presença de múltiplas doenças associadas, fragilidade, perda de peso não intencional, baixo peso, redução de massa muscular ou risco nutricional identificado por rastreamento, que aumentam a vulnerabilidade clínica do paciente.",
+    peso: 1, votos: 1,
+    definicao: "Presença de múltiplas doenças associadas, fragilidade, perda de peso não intencional, baixo peso, redução de massa muscular ou risco nutricional identificado por rastreamento, condições que aumentam a vulnerabilidade clínica do paciente.",
     fonteGeral: null, escalas: [],
     itens: [
       { id: "D09-1", texto: "Múltiplas comorbidades (multimorbidade)", fontes: ["spict", "necpal"] },
@@ -303,8 +303,8 @@ const DOMINIOS = [
   },
   {
     codigo: "D10", nome: "Hospitalizações, atendimentos de urgência e instabilidade clínica", nomeCurto: "Hospitalizações/urgência",
-    peso: 1, votos: null,
-    definicao: "Internações não planejadas, atendimentos recorrentes em serviços de urgência e emergência e episódios de deterioração clínica aguda nos últimos meses, que indicam instabilidade da condição de saúde do paciente.",
+    peso: 1, votos: 0,
+    definicao: "Internações não planejadas, atendimentos recorrentes em serviços de urgência e emergência e episódios de deterioração clínica aguda nos últimos meses, incluindo internações por toxicidade do tratamento oncológico ou por efeitos adversos de medicamentos, que indicam instabilidade da condição de saúde do paciente.",
     fonteGeral: null, escalas: [],
     itens: [
       { id: "D10-1", texto: "Internação(ões) não planejada(s) recente(s)", fontes: ["spict", "necpal"] },
@@ -325,7 +325,7 @@ const ESCALAS_INFO = {
   distress:  { nome: "Distress ≥ " + DISTRESS.limiarPresente, fontes: DISTRESS.fontes }
 };
 
-/* Pontuação máxima possível = soma de todos os pesos (hoje: 16). */
+/* Pontuação máxima possível = soma de todos os pesos (hoje: 15). */
 const PONTUACAO_MAXIMA = DOMINIOS.reduce((soma, d) => soma + d.peso, 0);
 
 /* ---------------------------------------------------------------------

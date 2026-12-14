@@ -1400,9 +1400,7 @@ function copiarUltima() {
 function infoDominio(codigo) {
   const d = DOMINIOS.find(x => x.codigo === codigo);
   if (!d) return;
-  const pesoTxt = d.votos
-    ? "Peso " + d.peso + ": " + d.votos + " votos de prioridade na 1ª rodada de especialistas."
-    : "Peso " + d.peso + " (demais domínios, sem votação de prioridade para peso maior).";
+  const pesoTxt = "Peso " + d.peso + ": " + d.votos + " voto(s) de prioridade na soma das duas rodadas de especialistas (15 participantes).";
   const gat = GATILHOS.filter(g => g.dominios.includes(d.codigo));
   const escalasTxt = d.escalas.map(e => "<li><b>" + esc(ESCALAS_INFO[e].nome) + "</b> – " + fonteHtml(ESCALAS_INFO[e].fontes) + "</li>").join("");
   const html =
@@ -1687,7 +1685,7 @@ function renderReferencias() {
     "<th scope=\"col\">Itens + escalas</th><th scope=\"col\">Votos de prioridade</th><th scope=\"col\">Peso</th></tr></thead><tbody>" +
     DOMINIOS.map(d => "<tr><td><strong>" + d.codigo + "</strong></td><td>" + esc(d.nome) + '</td><td class="num">' + d.itens.length +
       (d.escalas.length ? " + " + d.escalas.length : "") + "</td><td>" +
-      (d.votos ? d.votos : "demais") + '</td><td class="num">' + d.peso + "</td></tr>").join("") +
+      d.votos + '</td><td class="num">' + d.peso + "</td></tr>").join("") +
     '<tr><td colspan="4"><strong>Pontuação máxima</strong></td><td class="num">' + PONTUACAO_MAXIMA + "</td></tr></tbody>";
   $("#resumoRegra").innerHTML =
     '<ul class="regra-lista">' + FAIXAS.map(f => {
